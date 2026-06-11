@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulwark · Sales Field Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16243B; --ink2:#1F3050; --ink3:#25395B; --steel:#51647C; --steel-l:#8A97A8;
+  --amber:#E8731C; --amber-d:#A8530F; --gold:#F4B43A;
+  --paper:#FFFFFF; --surface:#F4F6F8; --surface2:#E9EDF1; --line:#D7DEE6;
+  --body:#2A333F; --muted:#6A7686;
+  --good:#1E7A48; --good-bg:#E7F3EC; --bad:#C0392B; --bad-bg:#FBEAE8;
+  --disp:'Barlow Semi Condensed','Arial Narrow',sans-serif;
+  --sans:'Barlow','Segoe UI',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(22,36,59,.06), 0 6px 18px rgba(22,36,59,.06);
+  --shadow-lg:0 8px 30px rgba(22,36,59,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);color:var(--body);background:var(--surface);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{margin:0;font-family:var(--disp);color:var(--ink);line-height:1.08;letter-spacing:.004em;}
+p{margin:0 0 .7em;}
+a{color:var(--amber-d);text-decoration:none;}
+button{font-family:var(--sans);cursor:pointer;}
+.eyebrow{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.2em;
+  font-size:12px;color:var(--amber-d);}
+.muted{color:var(--muted);}
+.hazard{background:repeating-linear-gradient(-45deg,var(--amber) 0,var(--amber) 12px,var(--ink) 12px,var(--ink) 24px);}
+
+/* ---------- APP BAR ---------- */
+.appbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff;
+  border-bottom:3px solid var(--amber);}
+.appbar .inner{max-width:1120px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:18px;}
+.brand{display:flex;align-items:center;gap:11px;cursor:pointer;flex-shrink:0;}
+.brand svg{width:30px;height:30px;display:block;}
+.brand .wm{font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:.12em;color:#fff;line-height:1;}
+.brand .wm small{display:block;font-size:8.5px;letter-spacing:.34em;color:var(--gold);font-weight:600;margin-top:2px;}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center;}
+.nav button{background:transparent;border:none;color:#C6D0DD;font-family:var(--disp);font-weight:600;
+  font-size:14px;letter-spacing:.05em;text-transform:uppercase;padding:9px 13px;border-radius:7px;transition:.15s;}
+.nav button:hover{color:#fff;background:rgba(255,255,255,.08);}
+.nav button.active{color:var(--ink);background:var(--gold);}
+.barprog{display:flex;align-items:center;gap:8px;margin-left:8px;padding-left:14px;border-left:1px solid rgba(255,255,255,.16);}
+.barprog .ring{position:relative;width:34px;height:34px;flex-shrink:0;}
+.barprog .ring svg{transform:rotate(-90deg);}
+.barprog .ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:700;font-size:10.5px;color:#fff;}
+.barprog .lab{font-family:var(--disp);font-weight:600;font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--steel-l);line-height:1.2;max-width:54px;}
+.menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:7px;
+  color:#fff;width:40px;height:38px;font-size:18px;margin-left:auto;}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:30px 22px 70px;}
+.view{display:none;animation:rise .4s ease both;}
+.view.show{display:block;}
+@keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.crumb{display:flex;align-items:center;gap:9px;margin-bottom:18px;font-family:var(--disp);font-weight:600;
+  font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--steel);}
+.crumb button{background:none;border:none;color:var(--amber-d);font:inherit;text-transform:uppercase;letter-spacing:.06em;
+  padding:0;display:inline-flex;align-items:center;gap:5px;}
+.crumb button:hover{color:var(--amber);}
+
+/* ---------- DASHBOARD HERO ---------- */
+.hero{background:linear-gradient(150deg,#16243B 0%,#1C2C47 60%,#25395B 100%);border-radius:16px;
+  padding:34px 36px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);}
+.hero .gridtex{position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:34px 34px;}
+.hero .stripe{position:absolute;top:0;right:0;bottom:0;width:16px;}
+.hero .inner{position:relative;display:flex;gap:36px;align-items:center;flex-wrap:wrap;}
+.hero .copy{flex:1 1 300px;min-width:260px;}
+.hero h1{color:#fff;font-size:40px;font-weight:700;margin:8px 0 10px;text-transform:uppercase;}
+.hero h1 .amb{color:var(--amber);}
+.hero p{color:#CBD5E1;font-weight:300;font-size:16.5px;max-width:430px;margin:0;}
+.hero .cta{margin-top:22px;display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#fff;
+  border:none;border-radius:30px;padding:12px 24px;font-family:var(--disp);font-weight:700;font-size:15px;
+  letter-spacing:.06em;text-transform:uppercase;transition:.18s;box-shadow:0 6px 18px rgba(232,115,28,.35);}
+.hero .cta:hover{transform:translateY(-2px);background:#f37f28;}
+.hero .cta svg{width:16px;height:16px;}
+
+/* readiness meter (signature) */
+.meter{flex:0 0 auto;width:212px;text-align:center;}
+.gauge{position:relative;width:172px;height:172px;margin:0 auto;}
+.gauge svg{transform:rotate(-90deg);display:block;}
+.gauge .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.gauge .pct b{font-family:var(--disp);font-weight:700;font-size:46px;color:#fff;line-height:.9;}
+.gauge .pct b i{font-size:20px;font-style:normal;color:var(--gold);}
+.gauge .pct span{font-family:var(--disp);font-weight:600;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel-l);margin-top:5px;}
+.meter .cap{margin-top:12px;font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold);}
+
+/* section heading */
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px;}
+.sec-h h2{font-size:23px;font-weight:700;}
+.sec-h .n{font-family:var(--disp);font-weight:700;color:var(--amber);font-size:16px;}
+.sec-sub{color:var(--steel);margin:0 0 18px;font-size:14.5px;}
+
+/* pillar cards */
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 21px;
+  box-shadow:var(--shadow);transition:.16s;cursor:pointer;position:relative;overflow:hidden;}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#c2ccd8;}
+.pcard .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.pcard .lvl{font-family:var(--disp);font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:3px 9px;border-radius:5px;}
+.pcard.done .lvl{background:var(--good);}
+.pcard h3{font-size:19px;margin:13px 0 5px;}
+.pcard .d{font-size:13.5px;color:var(--steel);min-height:38px;}
+.pcard .pbar{height:7px;border-radius:5px;background:var(--surface2);margin:14px 0 9px;overflow:hidden;}
+.pcard .pbar i{display:block;height:100%;border-radius:5px;background:var(--amber);transition:width .6s ease;}
+.pcard.done .pbar i{background:var(--good);}
+.pcard .stat{display:flex;align-items:center;justify-content:space-between;font-family:var(--disp);font-weight:600;
+  font-size:12px;letter-spacing:.04em;text-transform:uppercase;}
+.pcard .stat .s{color:var(--muted);}
+.pcard .stat .go{color:var(--amber-d);display:inline-flex;align-items:center;gap:5px;}
+.badge-check{width:18px;height:18px;border-radius:50%;background:var(--good);display:inline-flex;align-items:center;
+  justify-content:center;flex-shrink:0;}
+.badge-check svg{width:11px;height:11px;}
+
+/* practice cards */
+.practice{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.tcard{background:var(--ink);color:#fff;border-radius:13px;padding:22px 23px;position:relative;overflow:hidden;
+  cursor:pointer;transition:.16s;box-shadow:var(--shadow);}
+.tcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.tcard .stripe{position:absolute;top:0;right:0;bottom:0;width:12px;}
+.tcard .ic{width:38px;height:38px;border-radius:9px;background:rgba(244,180,58,.16);display:flex;align-items:center;
+  justify-content:center;margin-bottom:13px;}
+.tcard .ic svg{width:21px;height:21px;}
+.tcard h3{color:#fff;font-size:19px;margin-bottom:5px;}
+.tcard p{color:#C6D0DD;font-size:13.5px;font-weight:300;margin-bottom:14px;}
+.tcard .meta{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);}
+
+/* ---------- RAMP LIST ---------- */
+.module-list{display:flex;flex-direction:column;gap:14px;}
+.mrow{display:flex;align-items:center;gap:18px;background:var(--paper);border:1px solid var(--line);
+  border-radius:13px;padding:18px 22px;box-shadow:var(--shadow);cursor:pointer;transition:.16s;}
+.mrow:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#c2ccd8;}
+.mrow .num{width:48px;height:48px;border-radius:11px;flex-shrink:0;background:var(--surface);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:22px;
+  border:1px solid var(--line);}
+.mrow.done .num{background:var(--good);color:#fff;border-color:var(--good);}
+.mrow.active .num{background:var(--amber);color:#fff;border-color:var(--amber);}
+.mrow .body{flex:1;}
+.mrow .body h3{font-size:18.5px;margin-bottom:2px;}
+.mrow .body p{font-size:13.5px;color:var(--steel);margin:0;}
+.mrow .right{flex-shrink:0;text-align:right;font-family:var(--disp);font-weight:600;font-size:12px;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--muted);min-width:96px;}
+.mrow .right .pill{display:inline-block;padding:3px 10px;border-radius:20px;border:1px solid var(--line);margin-bottom:6px;}
+.mrow.done .right .pill{background:var(--good-bg);color:var(--good);border-color:#bfe0cc;}
+.mrow.active .right .pill{background:#fdeede;color:var(--amber-d);border-color:#f3d3ad;}
+
+/* ---------- MODULE DETAIL ---------- */
+.mhead{background:var(--ink);color:#fff;border-radius:14px;padding:26px 30px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);margin-bottom:24px;}
+.mhead .stripe{position:absolute;top:0;right:0;bottom:0;width:14px;}
+.mhead .lvl{font-family:var(--disp);font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);}
+.mhead h1{color:#fff;font-size:31px;font-weight:700;margin:6px 0 8px;}
+.mhead p{color:#CBD5E1;font-weight:300;font-size:15.5px;margin:0;max-width:560px;}
+.learn h3.blk{font-size:20px;margin:26px 0 10px;padding-left:13px;border-left:4px solid var(--amber);}
+.learn p{font-size:15px;}
+.learn ul{margin:0 0 14px;padding:0;list-style:none;}
+.learn ul li{position:relative;padding-left:20px;margin-bottom:7px;font-size:14.5px;line-height:1.5;}
+.learn ul li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:1px;background:var(--amber);}
+.learn strong{color:var(--ink);font-weight:600;}
+.factbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:9px;
+  padding:15px 18px;margin:16px 0;}
+.factbox .l{font-family:var(--disp);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber-d);margin-bottom:7px;}
+.factgrid{display:flex;flex-wrap:wrap;gap:8px 26px;}
+.factgrid .f b{font-family:var(--disp);font-weight:700;font-size:25px;color:var(--ink);line-height:1;}
+.factgrid .f b i{font-size:13px;font-style:normal;color:var(--amber);}
+.factgrid .f span{display:block;font-size:11.5px;color:var(--steel);margin-top:3px;font-weight:500;}
+
+/* quiz */
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-top:30px;
+  box-shadow:var(--shadow);}
+.quiz .qh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;flex-wrap:wrap;}
+.quiz .qh h3{font-size:20px;}
+.quiz .qh .score{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--steel);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:5px 13px;}
+.quiz .intro{color:var(--steel);font-size:14px;margin-bottom:18px;}
+.q{border-top:1px solid var(--line);padding:18px 0;}
+.q:first-of-type{border-top:none;}
+.q .qq{font-weight:600;font-size:15.5px;color:var(--ink);margin-bottom:11px;}
+.q .qq .qnum{font-family:var(--disp);color:var(--amber);margin-right:7px;}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:9px;
+  padding:11px 15px;margin-bottom:9px;font-size:14.5px;color:var(--body);transition:.14s;position:relative;}
+.opt:hover:not(:disabled){border-color:var(--amber);background:#fffaf4;}
+.opt:disabled{cursor:default;}
+.opt.correct{border-color:var(--good);background:var(--good-bg);color:#155e37;font-weight:600;}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:#9e2f23;}
+.opt .mk{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-family:var(--disp);font-weight:700;font-size:12px;}
+.opt.correct .mk{color:var(--good);} .opt.wrong .mk{color:var(--bad);}
+.explain{font-size:13.5px;line-height:1.5;padding:11px 14px;border-radius:8px;background:var(--surface);
+  border-left:3px solid var(--steel-l);margin-top:4px;color:var(--body);display:none;}
+.explain.show{display:block;animation:rise .25s ease both;}
+.explain b{color:var(--ink);}
+.quiz-result{margin-top:20px;padding:20px 22px;border-radius:11px;text-align:center;display:none;}
+.quiz-result.show{display:block;animation:rise .3s ease both;}
+.quiz-result.pass{background:var(--good-bg);border:1px solid #bfe0cc;}
+.quiz-result.fail{background:#FFF6E8;border:1px solid #f3d9ad;}
+.quiz-result h4{font-size:21px;margin-bottom:5px;}
+.quiz-result.pass h4{color:var(--good);} .quiz-result.fail h4{color:var(--amber-d);}
+.quiz-result p{font-size:14px;margin:0 0 14px;color:var(--body);}
+.ready-check{background:var(--ink);color:#fff;border-radius:11px;padding:18px 22px;margin-top:26px;}
+.ready-check .l{font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.ready-check p{margin:0;font-size:14.5px;color:#E2E8F0;}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:26px;padding:11px 22px;
+  font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;transition:.16s;}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 5px 15px rgba(232,115,28,.3);}
+.btn-amber:hover{transform:translateY(-2px);background:#f37f28;}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--steel);}
+.btn svg{width:15px;height:15px;}
+.module-foot{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap;}
+
+/* ---------- MATCHER ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+.filters button{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:8px 16px;
+  font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--steel);transition:.14s;}
+.filters button:hover{border-color:var(--amber);color:var(--amber-d);}
+.filters button.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);
+  overflow:hidden;transition:.16s;}
+.pain.open{box-shadow:var(--shadow-lg);border-color:#c2ccd8;}
+.pain .pt{padding:17px 20px;cursor:pointer;display:flex;gap:13px;align-items:flex-start;}
+.pain .qmark{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:#fdeede;color:var(--amber-d);
+  display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:17px;}
+.pain .pt .txt .cat{font-family:var(--disp);font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--steel-l);margin-bottom:4px;}
+.pain .pt .txt .say{font-size:15px;font-weight:600;color:var(--ink);font-style:italic;line-height:1.35;}
+.pain .pt .exp{margin-left:auto;flex-shrink:0;color:var(--steel-l);font-size:20px;transition:.2s;align-self:center;}
+.pain.open .pt .exp{transform:rotate(45deg);color:var(--amber);}
+.pain .det{display:none;padding:0 20px 19px;}
+.pain.open .det{display:block;animation:rise .25s ease both;}
+.pain .det .seg{margin-top:14px;}
+.pain .det .seg .lab{font-family:var(--disp);font-weight:700;font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--amber-d);margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+.pain .det .seg .lab svg{width:13px;height:13px;}
+.pain .det .seg p{font-size:14px;margin:0;line-height:1.46;}
+.pain .det .prod{background:var(--surface);border-radius:9px;padding:12px 15px;margin-top:14px;}
+.pain .det .prod .pn{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--ink);}
+.pain .det .prod .pw{font-size:13.5px;color:var(--body);margin-top:3px;}
+.pain .det .ask{background:var(--ink);color:#fff;border-radius:9px;padding:13px 15px;margin-top:14px;}
+.pain .det .ask .lab{color:var(--gold);}
+.pain .det .ask p{color:#fff;font-size:14px;font-style:italic;}
+.boxtag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-family:var(--disp);font-weight:700;
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--gold);
+  border-radius:20px;padding:5px 13px;}
+.matcher-key{background:var(--ink);color:#E2E8F0;border-radius:12px;padding:18px 22px;margin-bottom:22px;font-size:14px;}
+.matcher-key b{color:#fff;}
+.matcher-key .boxes{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;}
+.matcher-key .boxes span{font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  background:rgba(244,180,58,.16);color:var(--gold);border-radius:16px;padding:4px 11px;}
+
+/* ---------- DRILLS ---------- */
+.drill-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
+.drill-top .prog{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--steel);}
+.drill{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden;}
+.drill .scene{background:linear-gradient(150deg,#1C2C47,#25395B);color:#fff;padding:24px 28px;position:relative;}
+.drill .scene .stripe{position:absolute;top:0;left:0;width:100%;height:5px;}
+.drill .scene .tag{font-family:var(--disp);font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.drill .scene .setup{font-size:18px;line-height:1.45;margin:9px 0 0;color:#fff;}
+.drill .scene .setup b{color:var(--gold);font-weight:600;}
+.drill .ask{padding:22px 28px;}
+.drill .ask .prompt{font-family:var(--disp);font-weight:700;font-size:17px;color:var(--ink);margin-bottom:15px;}
+.drill .ask .opt{font-size:14.5px;}
+.drill-feedback{display:none;padding:0 28px 24px;}
+.drill-feedback.show{display:block;animation:rise .3s ease both;}
+.drill-feedback .fb{border-radius:10px;padding:15px 18px;font-size:14.5px;line-height:1.5;}
+.drill-feedback .fb.ok{background:var(--good-bg);border:1px solid #bfe0cc;}
+.drill-feedback .fb.no{background:var(--bad-bg);border:1px solid #eeccc8;}
+.drill-feedback .fb .ttl{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+.drill-feedback .fb.ok .ttl{color:var(--good);} .drill-feedback .fb.no .ttl{color:var(--bad);}
+.drill-feedback .fb b{color:var(--ink);}
+.drill-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap;}
+.dots{display:flex;gap:6px;flex-wrap:wrap;}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:block;}
+.dots i.cur{background:var(--amber);border-color:var(--amber);}
+.dots i.cleared{background:var(--good);border-color:var(--good);}
+.drill-done{text-align:center;padding:46px 30px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);}
+.drill-done .ic{width:64px;height:64px;border-radius:50%;background:var(--good-bg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.drill-done .ic svg{width:32px;height:32px;}
+.drill-done h2{font-size:26px;margin-bottom:8px;}
+.drill-done p{color:var(--steel);max-width:420px;margin:0 auto 20px;}
+
+/* ---------- FOOTER ---------- */
+.foot{border-top:1px solid var(--line);margin-top:50px;padding:22px;text-align:center;}
+.foot .row{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.foot p{font-size:12.5px;color:var(--muted);margin:0;}
+.foot button{background:none;border:1px solid var(--line);border-radius:20px;color:var(--steel);
+  font-family:var(--disp);font-weight:600;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 15px;transition:.14s;}
+.foot button:hover{border-color:var(--bad);color:var(--bad);}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:860px){
+  .nav{display:none;position:absolute;top:62px;left:0;right:0;background:var(--ink);flex-direction:column;
+    padding:10px 16px 16px;gap:4px;border-bottom:3px solid var(--amber);box-shadow:var(--shadow-lg);}
+  .nav.open{display:flex;}
+  .nav button{width:100%;text-align:left;padding:12px 14px;font-size:15px;}
+  .barprog{display:none;}
+  .nav .barprog{display:flex;margin:8px 0 0;padding:12px 0 0;border-left:none;border-top:1px solid rgba(255,255,255,.16);}
+  .menu-toggle{display:block;}
+  .hero{padding:26px 24px;}
+  .hero .inner{flex-direction:column-reverse;align-items:flex-start;}
+  .hero h1{font-size:32px;}
+  .meter{width:100%;}
+  .pillars,.practice,.pains{grid-template-columns:1fr;}
+  .factgrid{gap:8px 18px;}
+}
+@media (max-width:480px){
+  .wrap{padding:22px 15px 60px;}
+  .hero h1{font-size:27px;}
+  .mhead h1{font-size:25px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="inner">
+    <div class="brand" onclick="go('dashboard')" title="Dashboard">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 5 L88 18 V46 C88 70 71 88 50 95 C29 88 12 70 12 46 V18 Z" fill="none" stroke="#F4B43A" stroke-width="5"/>
+        <rect x="28" y="35" width="44" height="6.5" fill="#E8731C"/>
+        <rect x="28" y="48" width="44" height="6.5" fill="#fff"/>
+        <rect x="28" y="61" width="44" height="6.5" fill="#E8731C"/>
+      </svg>
+      <div class="wm">BULWARK<small>SALES FIELD ACADEMY</small></div>
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    <nav class="nav" id="nav">
+      <button data-route="dashboard" onclick="go('dashboard')">Dashboard</button>
+      <button data-route="ramp" onclick="go('ramp')">The Ramp</button>
+      <button data-route="matcher" onclick="go('matcher')">Pain → Product</button>
+      <button data-route="drills" onclick="go('drills')">Drills</button>
+      <div class="barprog">
+        <div class="ring">
+          <svg width="34" height="34" viewBox="0 0 34 34">
+            <circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/>
+            <circle id="ring-fill" cx="17" cy="17" r="14" fill="none" stroke="#F4B43A" stroke-width="4"
+              stroke-linecap="round" stroke-dasharray="88" stroke-dashoffset="88"/>
+          </svg>
+          <span id="ring-pct">0%</span>
+        </div>
+        <div class="lab">Field<br>ready</div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- DASHBOARD -->
+  <section class="view" id="view-dashboard">
+    <div class="hero">
+      <div class="gridtex"></div><div class="stripe hazard"></div>
+      <div class="inner">
+        <div class="copy">
+          <div class="eyebrow" style="color:var(--gold)">Your training</div>
+          <h1>Get <span class="amb">field-ready</span></h1>
+          <p>Everything you need to run a meeting on your own — our products, the standards that govern them, and how to turn a hazard into a deal. Work at your own pace; nothing here expires.</p>
+          <button class="cta" id="continue-btn" onclick="continueLearning()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span id="continue-label">Start with Foundation</span>
+          </button>
+        </div>
+        <div class="meter">
+          <div class="gauge">
+            <svg width="172" height="172" viewBox="0 0 172 172">
+              <circle cx="86" cy="86" r="74" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="13"/>
+              <circle id="gauge-fill" cx="86" cy="86" r="74" fill="none" stroke="#E8731C" stroke-width="13"
+                stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/>
+            </svg>
+            <div class="pct"><b id="gauge-pct">0<i>%</i></b><span>Field ready</span></div>
+          </div>
+          <div class="cap" id="meter-cap">Just getting started</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-h"><h2>The ramp</h2></div>
+    <p class="sec-sub">Four levels, in order. Each one ends with a quick check — pass it and the level is logged.</p>
+    <div class="pillars" id="pillars"></div>
+
+    <div class="sec-h"><h2>Practice anytime</h2></div>
+    <p class="sec-sub">Two tools you'll come back to long after onboarding — on the road, before a walk, or after a tough call.</p>
+    <div class="practice">
+      <div class="tcard" onclick="go('matcher')">
+        <div class="stripe hazard"></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B43A" stroke-width="2"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Pain → Product</h3>
+        <p>Hear a pain, find the product, the situation it shows up in, and the question that surfaces it.</p>
+        <div class="meta" id="matcher-meta">17 pains mapped</div>
+      </div>
+      <div class="tcard" onclick="go('drills')">
+        <div class="stripe hazard"></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B43A" stroke-width="2"><path d="M4 4h16v12H5.2L4 19V4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Scenario drills</h3>
+        <p>A real situation lands. You pick the play. You get coached on it. Repeat until it's automatic.</p>
+        <div class="meta" id="drills-meta">0 of 8 cleared</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAMP LIST -->
+  <section class="view" id="view-ramp">
+    <div class="crumb"><button onclick="go('dashboard')">← Dashboard</button></div>
+    <div class="sec-h"><h2>The ramp — zero to solo</h2></div>
+    <p class="sec-sub">Work the levels in order. Move on when you've passed the check — proficiency is shown, not assumed.</p>
+    <div class="module-list" id="module-list"></div>
+  </section>
+
+  <!-- MODULE DETAIL -->
+  <section class="view" id="view-module">
+    <div class="crumb"><button onclick="go('ramp')">← The Ramp</button><span id="mcrumb-title"></span></div>
+    <div id="module-content"></div>
+  </section>
+
+  <!-- MATCHER -->
+  <section class="view" id="view-matcher">
+    <div class="crumb"><button onclick="go('dashboard')">← Dashboard</button></div>
+    <div class="sec-h"><h2>Pain → Product</h2></div>
+    <p class="sec-sub">Lead with the pain, not the product. Tap any pain to see what solves it, where it shows up, what to ask — and which box it fills on the way to an earned quote.</p>
+    <div class="matcher-key">
+      <b>Every quote is earned.</b> Before you price anything, you're filling five boxes. Each pain below maps to the box it helps you fill.
+      <div class="boxes"><span>Pain</span><span>Decision</span><span>Budget</span><span>Timeline</span><span>Clear next steps</span></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="pains" id="pains"></div>
+  </section>
+
+  <!-- DRILLS -->
+  <section class="view" id="view-drills">
+    <div class="crumb"><button onclick="go('dashboard')">← Dashboard</button></div>
+    <div class="drill-top">
+      <div><div class="sec-h" style="margin:0"><h2>Scenario drills</h2></div></div>
+      <div class="prog" id="drill-prog"></div>
+    </div>
+    <p class="sec-sub">A situation from the field. Pick the play you'd run, then see how it lands. There's a best answer in each — but the coaching is the point.</p>
+    <div id="drill-stage"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="row">
+    <p>Bulwark Sales Field Academy — internal training. Progress saves automatically on this device.</p>
+    <button onclick="resetAll()">Reset my progress</button>
+  </div>
+</footer>
+
+<script>
+/* ============================ DATA ============================ */
+const MODULES = [
+  {
+    id:'m1', lvl:'Level 1', title:'Foundation',
+    blurb:'What we are, how we make money, the three product lines, and the rules every buyer expects you to know.',
+    short:'The business, the lines, the rules',
+    ready:'You can explain Bulwark in two sentences, name the right product line for any hazard, recite the OSHA trigger heights, and say why our design work is free.',
+    learn:`
+      <h3 class="blk">What we are</h3>
+      <p>Bulwark is an owner-operated, nationwide, turn-key safety <strong>dealer and integrator</strong> — not a manufacturer. We pull from <strong>30+ manufacturers</strong> and run every job through one process: <strong>Assess → Create → Install</strong>. The two-sentence version for a prospect: <em>"We make dangerous workplaces safe and compliant — we assess the hazard, design the fix, and install it, pulling from the best manufacturers in each category instead of pushing one brand. One partner, from the walk-through to the recertification."</em></p>
+      <p>The deep technical authority — machine-safety risk assessment and engineered design — sits with the <strong>Licensed Machine Safety Specialist owners</strong>. Your job isn't to replace that. It's to own the consultative and standard-solution sale so they're only pulled in for genuinely engineered work — and only after you've scoped it.</p>
+      <h3 class="blk">How we make money</h3>
+      <ul>
+        <li><strong>Product sales</strong> — marked-up manufacturer equipment; the visible core of most quotes.</li>
+        <li><strong>Installation</strong> — our own crews, including <strong>weekend and off-shift</strong> work to avoid downtime. A real differentiator.</li>
+        <li><strong>Risk assessments</strong> — three tiers: Walk-Through, Compliance Audit (to ANSI B11.19), and Full Assessment. These open doors.</li>
+        <li><strong>Inspection &amp; recertification</strong> — the highest-value <strong>recurring</strong> stream; OSHA and ANSI require it at least annually.</li>
+      </ul>
+      <div class="factbox"><div class="l">The free-design play</div><p style="margin:0;font-size:14px">Design and quoting are <strong>free</strong> — on purpose. Free engineering is the loss-leader that wins the product, the install, and the recurring inspection behind it. When a prospect hesitates, "let us do a free assessment and design" is almost always your next move.</p></div>
+      <h3 class="blk">The three product lines</h3>
+      <ul>
+        <li><strong>Fall Protection &amp; Asset Protection</strong> — keep people from falling, keep equipment from being struck.</li>
+        <li><strong>Machine Guarding</strong> — a safe barrier, physical or sensed, between people and machinery.</li>
+        <li><strong>Pedestrian, Forklift &amp; Warehouse Safety</strong> — separate people from vehicles; detect where you can't separate.</li>
+      </ul>
+      <h3 class="blk">The rules, in plain terms</h3>
+      <p><strong>OSHA is the law</strong> (the minimum legal duty). <strong>ANSI is the consensus standard</strong> (how equipment is designed and tested). When a buyer asks "is this OSHA compliant?", the honest answer is usually "it meets OSHA's requirement and is built to the ANSI standard."</p>
+      <div class="factbox"><div class="l">Memorize — when fall protection is required</div>
+        <div class="factgrid">
+          <div class="f"><b>4<i>ft</i></b><span>General industry</span></div>
+          <div class="f"><b>6<i>ft</i></b><span>Construction</span></div>
+          <div class="f"><b>10<i>ft</i></b><span>Scaffolds</span></div>
+          <div class="f"><b>15<i>ft</i></b><span>Steel erection</span></div>
+        </div></div>
+      <div class="factbox"><div class="l">Memorize — guardrail</div>
+        <div class="factgrid">
+          <div class="f"><b>42<i>in ±3</i></b><span>Top-rail height</span></div>
+          <div class="f"><b>200<i>lbf</i></b><span>Top-rail load</span></div>
+          <div class="f"><b>150<i>lbf</i></b><span>Midrail load</span></div>
+          <div class="f"><b>19<i>in</i></b><span>Max opening</span></div>
+        </div></div>`,
+    quiz:[
+      {q:'How should you describe Bulwark to a prospect?',
+       o:['A manufacturer of safety equipment','A turn-key dealer and integrator that represents 30+ manufacturers','A general construction contractor','An OSHA inspection agency'],a:1,
+       e:'We\'re a dealer/integrator — we pick the best manufacturer for each hazard and run it through Assess → Create → Install. That neutrality is a selling point.'},
+      {q:'In general industry, fall protection becomes mandatory at what height?',
+       o:['6 feet','10 feet','4 feet','Any height'],a:2,
+       e:'4 ft is the general-industry trigger (1910.28) and covers most of our plant and warehouse work. Construction is 6 ft.'},
+      {q:'Which revenue stream is the highest-value recurring one?',
+       o:['Product sales','Installation','Inspection & recertification','Risk assessments'],a:2,
+       e:'Every system we install needs competent-person inspection at least annually — that\'s recurring revenue waiting to happen.'},
+      {q:'Why does Bulwark give away design and quoting for free?',
+       o:['To undercut competitors on price','It\'s the loss-leader that wins the product, install, and recurring inspection','Because the owners enjoy it','OSHA requires free design'],a:1,
+       e:'Free design is the dealer-model loss-leader. It gets us inside the building and starts the relationship that pays out four ways.'},
+      {q:'A buyer asks, "Is this OSHA compliant?" What\'s the most accurate framing?',
+       o:['"OSHA certifies all our products"','"It meets OSHA\'s requirement and is built to the ANSI standard"','"ANSI is the law, so yes"','"Compliance is the customer\'s problem"'],a:1,
+       e:'OSHA is the law (minimum duty); ANSI is the consensus standard for how gear is built and tested. That sentence is both true and credible.'},
+      {q:'Required guardrail top-rail height?',
+       o:['36 inches','48 inches','42 inches (±3)','30 inches'],a:2,
+       e:'42 in (±3) is the design target, and the rail must withstand 200 lbf without dropping below 39 in.'}
+    ]
+  },
+  {
+    id:'m2', lvl:'Level 2', title:'Manufacturer Fluency',
+    blurb:'The seven anchor brands that carry most of our revenue. For each: what it is, its #1 differentiator, and the objection it answers.',
+    short:'The seven anchor brands',
+    ready:'For each anchor brand you can give a two-minute pitch that names its #1 differentiator and the exact objection it answers.',
+    learn:`
+      <p>Seven brands carry most of what we sell. Learn each one's <strong>differentiator</strong> and the <strong>objection it answers</strong> — that's what turns product knowledge into a sale.</p>
+      <h3 class="blk">Fall protection</h3>
+      <ul>
+        <li><strong>Kee Safety</strong> — flagship. Non-penetrating, counterbalanced rooftop guardrail (KeeGuard), horizontal lifelines (KeeLine), deadweight anchors (Weightanka). <em>Answers: "we don't want holes in our roof" and "we'd rather not use harnesses."</em></li>
+        <li><strong>Kattsafe</strong> — roof access specialist: fixed/ship ladders, walkways, hatches, crossovers. <em>Answers: "we need a compliant way up to and across the roof."</em></li>
+        <li><strong>Boplan</strong> — flexible polymer guardrail that flexes on impact and returns to shape. <em>Answers: "our steel guardrail keeps getting bent and rusting."</em></li>
+      </ul>
+      <h3 class="blk">Machine guarding</h3>
+      <ul>
+        <li><strong>Troax / Folding Guard</strong> — premium welded wire-mesh perimeters, partitions, and doors. <em>Answers: "we added a robot cell and need a real, inspectable perimeter."</em></li>
+        <li><strong>Inxpect</strong> — the only SIL-certified 3D safety radar; immune to dust, smoke, and sparks. <em>Answers: "our light curtains keep false-tripping and killing uptime."</em></li>
+        <li><strong>Fortress Interlocks</strong> — trapped-key and guard-locking interlocks that control how people get into a cell. <em>Answers: "how do we let maintenance in safely — and prove it's compliant?"</em></li>
+      </ul>
+      <h3 class="blk">Pedestrian &amp; forklift</h3>
+      <ul>
+        <li><strong>ZoneSafe</strong> — active-RFID proximity alerts between forklifts and people; works around blind corners. <em>Answers: "we can't reroute the aisles — people and trucks have to share the space."</em></li>
+      </ul>
+      <div class="factbox"><div class="l">The habit that makes this stick</div><p style="margin:0;font-size:14px">When you hear a hazard, name the <strong>line</strong> first, then the brand. "Open rooftop edge" → fall protection → Kee Safety. "Robot cell, no fence" → machine guarding → Troax + Fortress. Line first, brand second — every time.</p></div>`,
+    quiz:[
+      {q:'"We don\'t want any holes in our roof." Which product?',
+       o:['Boplan polymer guardrail','KeeGuard non-penetrating counterbalanced guardrail','Troax mesh fencing','Fortress interlock'],a:1,
+       e:'KeeGuard is counterbalanced and non-penetrating — no holes, no leaks, no warranty fight. Lead with passive.'},
+      {q:'A plant is tired of straightening and repainting bent steel guardrail. Best fit?',
+       o:['More steel guardrail','Boplan flexible polymer guardrail','Banner light curtains','Kattsafe ladders'],a:1,
+       e:'Boplan flexes and returns to shape, doesn\'t corrode, and protects the floor anchor — lower lifetime cost.'},
+      {q:'Light curtains on a weld cell keep false-tripping from smoke and dust. Best fit?',
+       o:['Add more light curtains','Inxpect 3D safety radar','Troax mesh','ZoneSafe RFID'],a:1,
+       e:'Radar sees through the dust, smoke, and sparks that blind optical guards — and it senses a 3D volume.'},
+      {q:'A new robot cell has no compliant perimeter. The core products?',
+       o:['Boplan + ZoneSafe','Troax/Folding Guard mesh + a Fortress interlocked gate','KeeGuard + Weightanka','Banner Stakes + mats'],a:1,
+       e:'Mesh gives the inspectable perimeter; the Fortress interlock controls safe access into the cell. They go together.'},
+      {q:'"How do we let maintenance into the cell safely and prove it\'s compliant?"',
+       o:['ZoneSafe RFID','Fortress trapped-key / guard-locking interlock','Inxpect radar','Boplan guardrail'],a:1,
+       e:'Fortress makes unsafe access physically impossible via key sequencing — and gives you the compliance story.'},
+      {q:'People and forklifts share an aisle and there\'s no room to separate them. Best fit?',
+       o:['Boplan guardrail down the center','ZoneSafe RFID detection','KeeGuard','Self-closing gate'],a:1,
+       e:'Where you can\'t physically separate, detection is the layer. ZoneSafe alerts the driver and pedestrian, even around corners.'}
+    ]
+  },
+  {
+    id:'m3', lvl:'Level 3', title:'Application & Pain',
+    blurb:'Match the right system to a real site — and surface the pain behind it. This is where product knowledge becomes a conversation.',
+    short:'Match the solution, surface the pain',
+    ready:'From a described site you can produce a hazard list, the recommended solution for each, and the discovery question that surfaces the pain behind it.',
+    learn:`
+      <p>A prospect describes a place; you name the right system. But the better rep does one more thing — surfaces the <strong>pain</strong> behind the hazard before reaching for a product. Lead with the pain. The product is the answer to it.</p>
+      <h3 class="blk">Common sites → solutions</h3>
+      <ul>
+        <li><strong>Flat rooftop edge</strong> → KeeGuard / Kattsafe non-penetrating guardrail.</li>
+        <li><strong>Roof access between levels</strong> → Kattsafe ladders &amp; walkways.</li>
+        <li><strong>Mezzanine / platform edge</strong> → OSHA guardrail + a self-closing gate at the ladderway.</li>
+        <li><strong>Robot cell / automated line</strong> → Troax mesh + Fortress interlock; Inxpect radar or Banner light curtains for sensing.</li>
+        <li><strong>Forklift–pedestrian traffic</strong> → Boplan to segregate; ZoneSafe to detect where you can't.</li>
+        <li><strong>Point of operation (press, saw)</strong> → Banner light curtains, Ferndale press guarding.</li>
+      </ul>
+      <h3 class="blk">Always lead high — the hierarchy of controls</h3>
+      <p>Work top-down: <strong>eliminate → passive (guardrail) → restraint → fall arrest (harnesses) → administrative</strong>. Always pitch passive/collective first — it needs no training, no inspection cadence, and no rescue plan, and it removes human error.</p>
+      <h3 class="blk">The discovery questions that surface the pain</h3>
+      <ul>
+        <li>How often, and by whom, is this area accessed — and for what task?</li>
+        <li>What's the fall height or drop here?</li>
+        <li>Have you been cited, or had a near-miss or incident in this spot?</li>
+        <li>What's the roof type, slope, and membrane?</li>
+        <li>Do forklifts cross pedestrian paths anywhere on the floor?</li>
+        <li>Are your robot cells guarded and interlocked to a risk-assessed PL or SIL?</li>
+      </ul>
+      <div class="factbox"><div class="l">Use the matcher</div><p style="margin:0;font-size:14px">The <strong>Pain → Product</strong> tool is built for exactly this. Each pain links to the product, the situation it shows up in, the question that surfaces it, and the qualification box it fills.</p></div>`,
+    quiz:[
+      {q:'You hear a hazard on a walk. Best first move?',
+       o:['Quote it immediately','Name the line, then the brand — and lead with the pain behind it','Bring in an owner','Email a brochure'],a:1,
+       e:'Line first, brand second — and surface the pain before the product. The product is the answer to a pain you\'ve established.'},
+      {q:'An open mezzanine edge with a ladder coming up to it. Recommend?',
+       o:['Harnesses for everyone','OSHA guardrail plus a self-closing gate at the ladderway','A warning sign','Nothing — it\'s under 6 ft'],a:1,
+       e:'Passive guardrail, and a self-closing gate closes the open ladderway gap that a chain leaves.'},
+      {q:'Which question best surfaces a fall-protection pain on a roof?',
+       o:['"What\'s your budget?"','"How often is this area accessed, and by whom?"','"Who\'s your current vendor?"','"Do you like the color?"'],a:1,
+       e:'Frequency and who/why drives passive vs. active and reveals how real the exposure is. Pain before price.'},
+      {q:'Per the hierarchy of controls, what do you pitch first?',
+       o:['Personal fall-arrest harnesses','Passive/collective protection like guardrail','A safety monitor','Warning lines'],a:1,
+       e:'Passive/collective sits above fall arrest — no training, inspection, or rescue plan, and it removes human error.'},
+      {q:'Forklifts and pedestrians must share an aisle you can\'t reroute. Best layered answer?',
+       o:['Boplan everywhere','ZoneSafe detection (and Boplan to segregate wherever you can)','A painted line only','Slower forklifts'],a:1,
+       e:'Segregate physically where possible; detect where you can\'t. ZoneSafe covers the blind spots a barrier can\'t.'}
+    ]
+  },
+  {
+    id:'m4', lvl:'Level 4', title:'The Consultative Sale',
+    blurb:'Who you\'re selling to, the earn-the-quote framework, the quote-to-close cadence, and knowing what to close versus scope.',
+    short:'Earn the quote, then close it',
+    ready:'You can read the buyer, score a deal against the five boxes before quoting, lock the next step on the calendar, and tell what you can close from what you must scope and hand up.',
+    learn:`
+      <h3 class="blk">Know who you're talking to</h3>
+      <ul>
+        <li><strong>EHS / Safety</strong> — compliance &amp; liability. Speak OSHA/ANSI; bring documentation.</li>
+        <li><strong>Ops / Plant</strong> — uptime &amp; disruption. Lead with weekend installs and durability.</li>
+        <li><strong>Maintenance / Engineering</strong> — install &amp; integration. Talk no-weld, no-wiring, retrofit.</li>
+        <li><strong>Procurement / Finance</strong> — cost &amp; ROI. Lead with the $4–$6 return and single-source value.</li>
+        <li><strong>Owner / GM</strong> — risk &amp; people. Sell the outcome and the peace of mind.</li>
+      </ul>
+      <h3 class="blk">A quote is something a prospect earns</h3>
+      <p>Before you put numbers on paper, you're filling <strong>five boxes</strong>. A quote sent before these are filled is a deal that stalls "under review."</p>
+      <ul>
+        <li><strong>Pain</strong> — named, quantified, and you know why it matters now.</li>
+        <li><strong>Decision</strong> — you know the process and who signs. Get the decision-maker/CFO in early — the "pencil meeting."</li>
+        <li><strong>Budget</strong> — a confirmed range; you've bracketed it and tested the price flinch.</li>
+        <li><strong>Timeline</strong> — a specific forcing function (audit, citation, new line, season).</li>
+        <li><strong>Clear next steps</strong> — on the calendar before you leave the room.</li>
+      </ul>
+      <div class="factbox"><div class="l">The quote-to-close cadence</div><p style="margin:0;font-size:14px">Deals don't die at the quote — they die in the silence <em>after</em> it. <strong>Never leave a quote without the next step booked.</strong> Schedule the walk-through of the quote when you send it; follow up proactively instead of waiting and hoping.</p></div>
+      <h3 class="blk">The reframes that win</h3>
+      <ul>
+        <li><strong>"Too expensive"</strong> → cost of a citation + injury + downtime vs. $4–$6 return; phase it zone by zone.</li>
+        <li><strong>"We'll just use harnesses"</strong> → passive needs no training, inspection, or rescue plan.</li>
+        <li><strong>"It'll disrupt production"</strong> → weekend / off-shift installs; modular, no hot-work.</li>
+      </ul>
+      <h3 class="blk">Know when to escalate</h3>
+      <p>Most of what we sell is standard catalog work. Hand it up — <strong>after scoping it</strong> — when you hit: an anchor that can't take <strong>5,000 lb</strong> (needs a 2:1 engineered design), a horizontal lifeline or custom platform, a multi-level roof, a machine/robot needing a documented risk assessment (PL/SIL), or genuinely tight fall-clearance. Scoping a clean problem for an owner is a senior skill; escalating cold is not.</p>`,
+    quiz:[
+      {q:'"A quote is something a prospect earns." What are the five boxes you fill before quoting?',
+       o:['Price, Product, Place, Promotion, People','Pain, Decision, Budget, Timeline, Clear next steps','Features, Benefits, Specs, Warranty, Delivery','Who, What, When, Where, Why'],a:1,
+       e:'Pain, Decision, Budget, Timeline, Clear next steps. Skip one and the deal tends to stall "under review."'},
+      {q:'A deal keeps stalling at "quote under review." The single best fix?',
+       o:['Lower the price','Schedule the next step on the calendar the moment you send the quote','Wait two weeks, then email','Send a second quote'],a:1,
+       e:'Deals die in the post-quote silence. Book the next step proactively when you send the quote — don\'t wait and hope.'},
+      {q:'Getting the CFO/decision-maker involved early is called a…',
+       o:['Cold call','"Pencil meeting"','Closing sequence','Site walk'],a:1,
+       e:'A pencil meeting pulls the real decision-maker in early so the quote isn\'t dying on a desk you never met. That\'s the Decision box.'},
+      {q:'A buyer won\'t discuss budget: "just show me what it costs." Best move?',
+       o:['Quote your lowest price to be safe','Bracket it — "projects like this run from X to Y depending on scope; where do you want to be?" — and watch the flinch','Send the premium option only','Skip budget and send the full quote'],a:1,
+       e:'Bracket the range and test the flinch before you quote. That\'s the Budget box — and it keeps you out of the "under review" graveyard.'},
+      {q:'A harness anchor point can\'t be shown to hold 5,000 lb. What now?',
+       o:['Sell a couple of eye-bolts anyway','Scope it (photos, structure, user count) and hand a clean brief to an owner for a 2:1 engineered design','Tell them any beam will do','Walk away from the job'],a:1,
+       e:'5,000 lb (or 2:1 engineered by a qualified person) is the rule. Can\'t meet it → engineered anchor → scope it and escalate clean.'},
+      {q:'"It\'s too expensive." Strongest reframe?',
+       o:['"Everyone says that"','Cost of a citation + injury + downtime vs. the $4–$6 return on safety spend — then phase the project zone by zone','Drop the price 20%','"Safety isn\'t cheap"'],a:1,
+       e:'Anchor to the cost of doing nothing and the return, then phase by risk so the first zone is affordable.'}
+    ]
+  }
+];
+
+const CATS = [
+  {id:'all',label:'All pains'},
+  {id:'falls',label:'Falls & roof edges'},
+  {id:'barriers',label:'Bent & damaged barriers'},
+  {id:'machine',label:'Machine & robot guarding'},
+  {id:'forklift',label:'Forklift & pedestrian'},
+  {id:'process',label:'Buying-process (earn the quote)'}
+];
+
+const PAINS = [
+  {cat:'falls',say:"People go up on the roof for the HVAC units and there's nothing at the edge.",
+   where:"A plant walk where rooftop units sit near an unprotected edge — the most common fall-protection opener.",
+   prod:"Kee Safety KeeGuard — non-penetrating counterbalanced guardrail",
+   why:"Passive and collective: no roof penetration, and no training, inspection cadence, or rescue plan to manage.",
+   ask:"How often is the roof accessed, by whom, and for what task?",box:"Pain"},
+  {cat:'falls',say:"We're not putting holes in our roof — last vendor caused leaks.",
+   where:"As soon as roof type and membrane come up, or when a past penetrating system burned them.",
+   prod:"KeeGuard / Weightanka — non-penetrating, counterbalanced",
+   why:"Counterbalanced bases mean no penetrations, no leaks, and no warranty fight; wind-rated and engineered.",
+   ask:"What's the roof type, slope, and membrane up there?",box:"Pain"},
+  {cat:'falls',say:"We need a safe, compliant way to get up to and across the roof.",
+   where:"Access points, fixed ladders, ship stairs, hatches, and rooftop walking paths.",
+   prod:"Kattsafe ladders, walkways, crossovers & hatches",
+   why:"Modular aluminum that ships fast and meets OSHA 1910/1926 and ANSI — the dedicated access specialist.",
+   ask:"How are crews getting up there today — and is it actually compliant?",box:"Pain"},
+  {cat:'falls',say:"Our guys wear harnesses up there, but honestly — would it even stop them before the ground?",
+   where:"Any active fall-arrest setup, especially low or mid heights where clearance is tight.",
+   prod:"Fall-clearance review; SRL vs. 6-ft lanyard (lead with passive if it's feasible at all)",
+   why:"Rules of thumb: ~18.5 ft of clearance for a 6-ft lanyard, ~12.5 ft for an SRL; an overhead anchor cuts it further. You can answer conceptually, then confirm on the product chart.",
+   ask:"What's the fall distance below the anchor, and what exactly are they tied off to?",box:"Pain"},
+  {cat:'falls',say:"There's a ladder up to that mezzanine and the edge is wide open.",
+   where:"Elevated platforms and mezzanines with an open ladderway or just a chain across it.",
+   prod:"OSHA guardrail (Kee Klamp / Kattsafe) + a self-closing Kee Gate",
+   why:"Passive guardrail plus a self-closing gate closes the open ladderway gap a chain leaves behind.",
+   ask:"Is there a self-closing gate where the ladder comes up, or just a chain?",box:"Pain"},
+  {cat:'barriers',say:"Our steel guardrail keeps getting bent by forklifts — we straighten and repaint it twice a year.",
+   where:"Forklift impact zones, aisle ends, and machine perimeters where steel takes repeated hits.",
+   prod:"Boplan flexible polymer guardrail",
+   why:"Flexes on impact and returns to shape, doesn't corrode, and protects the floor anchor — far lower lifetime cost.",
+   ask:"How often are you repairing or repainting that rail, and what does the downtime cost you?",box:"Pain"},
+  {cat:'barriers',say:"Our racking and the building columns keep getting clipped.",
+   where:"Warehouse infrastructure — rack uprights, columns, walls, and dock corners.",
+   prod:"Boplan barriers; Vestil / Post Guard bollards; rack guards",
+   why:"Absorbs and deflects impact to protect assets and avoid the downtime of a damaged rack bay.",
+   ask:"What gets hit most often, and what does it cost you when it does?",box:"Pain"},
+  {cat:'machine',say:"We added a robot cell and there's no real perimeter around it.",
+   where:"New automation, AS/RS systems, conveyors, and cells added faster than the guarding.",
+   prod:"Troax / Folding Guard mesh + a Fortress interlocked gate",
+   why:"An inspectable, engineered perimeter, with an interlock that controls safe access — they pair by design.",
+   ask:"Is the cell guarded and interlocked to a risk-assessed PL or SIL?",box:"Pain"},
+  {cat:'machine',say:"Our light curtains keep tripping from the smoke and we lose 20 minutes every time.",
+   where:"Harsh environments — welding, grinding, dust, mist — where optical guards nuisance-trip.",
+   prod:"Inxpect 3D safety radar",
+   why:"Immune to dust, smoke, and sparks; senses a true 3D volume (even micro-movement) and ignores static objects on restart.",
+   ask:"How much production are you losing to those nuisance trips each week?",box:"Pain"},
+  {cat:'machine',say:"We need techs to get into the cell for changeovers without anyone getting hurt — and we just failed an audit point on it.",
+   where:"Any guarded machine where people need routine access and compliance is in question.",
+   prod:"Fortress trapped-key / guard-locking interlock",
+   why:"Key sequencing makes unsafe access physically impossible (PLe / Cat 4 / SIL 3) and gives you the compliance story.",
+   ask:"Who needs into that cell, how often, and how do they do it today?",box:"Pain"},
+  {cat:'machine',say:"We've got an old press with the point of operation wide open.",
+   where:"Presses, saws, and other point-of-operation hazards under OSHA 1910.212 / .217.",
+   prod:"Banner light curtains; Ferndale press guarding; interlocked guards",
+   why:"Point-of-operation protection that meets the standard — usually paired with a documented risk assessment.",
+   ask:"Has this machine had a risk assessment done?",box:"Pain"},
+  {cat:'forklift',say:"Forklifts and people share the same space and we had a near-miss last week.",
+   where:"Shared aisles, blind corners, and dock areas where trucks and foot traffic mix.",
+   prod:"Boplan to segregate where possible + ZoneSafe RFID to detect where you can't",
+   why:"Physical separation first; detection through racking and around corners where separation isn't possible.",
+   ask:"Where exactly do forklifts and pedestrians cross — and where was that near-miss?",box:"Pain"},
+  {cat:'forklift',say:"We can't reroute the aisles in receiving — there's just no room to separate them.",
+   where:"Constrained layouts where a physical barrier simply won't fit.",
+   prod:"ZoneSafe RFID (and Proxicam AI cameras)",
+   why:"Non-line-of-sight detection with in-cab alerts and wearable tags that vibrate — covers what a barrier can't.",
+   ask:"If you can't separate them, how are you warning both sides today?",box:"Pain"},
+  {cat:'process',say:"Look, just send me a price and I'll take a look.",
+   where:"Early in a call, when a prospect rushes you to a number before any pain is established.",
+   prod:"No product yet — this is a process move",
+   why:"A quote is something a prospect earns. Pricing before pain is established is exactly how deals end up parked 'under review.'",
+   ask:"Before I put numbers together — what's driving this now, and what happens if it doesn't get fixed?",box:"Pain"},
+  {cat:'process',say:"Looks good — I'll run it by some people.",
+   where:"After a strong quote, when the real decision-makers haven't been in the room.",
+   prod:"No product — map the decision",
+   why:"You can't close a decision you haven't mapped. Get the decision-maker/CFO in early (the pencil meeting).",
+   ask:"Who else weighs in on this, and what would they need to see to say yes?",box:"Decision"},
+  {cat:'process',say:"I'm not going to get into budget right now.",
+   where:"Pre-quote, when you're guessing at price instead of bracketing it.",
+   prod:"No product — bracket the budget",
+   why:"Bracketing a range and reading the price flinch before you quote keeps you out of the 'under review' graveyard.",
+   ask:"Projects like this run from X to Y depending on scope — where do you want to be?",box:"Budget"},
+  {cat:'process',say:"No hard deadline — whenever, really.",
+   where:"When there's no forcing function and the deal can drift forever.",
+   prod:"No product — find the compelling event",
+   why:"Without a forcing function (audit, citation, new line, insurance, season) there's no reason to act, and no reason to close.",
+   ask:"What's making this matter now versus six months ago?",box:"Timeline"},
+  {cat:'process',say:"(They went quiet after you sent the quote.)",
+   where:"The bottleneck — a quote acknowledged, then silence.",
+   prod:"No product — work the cadence",
+   why:"Deals die in the post-quote silence. Never leave a quote without the next step booked; follow up proactively.",
+   ask:"Let's put 15 minutes on the calendar now to walk the quote together — does Thursday or early next week work?",box:"Clear next steps"}
+];
+
+const SCENARIOS = [
+  {tag:'On a plant walk',
+   setup:"The operations manager points at a row of bent, rusty steel guardrail along a forklift aisle: <b>“We straighten that out twice a year and it still looks terrible.”</b>",
+   prompt:"What's your move?",
+   o:[
+     {t:"Quote new steel guardrail to replace it",ok:false,f:"Same material, same problem next year. You'd be selling them the next round of repairs."},
+     {t:"Recommend Boplan — and first ask what the repairs and downtime cost",ok:true,f:"Boplan flexes and returns to shape, so the repaint-and-reweld cycle ends. But quantify the pain first — repair cost plus downtime — so the ROI sells itself. That's the Pain box."},
+     {t:"Tell him it's cosmetic, not a safety issue",ok:false,f:"You just talked yourself out of a deal and a relationship. Damaged barriers are both a safety and a cost story."},
+     {t:"Bring in an owner to spec it",ok:false,f:"This is standard catalog work — exactly what you should own solo. No escalation needed."}
+   ]},
+  {tag:'Discovery call',
+   setup:"A safety director says: <b>“Our light curtains on the weld cell keep tripping from the smoke — we lose 20 minutes every time we clear them.”</b>",
+   prompt:"What do you recommend?",
+   o:[
+     {t:"Add more light curtains for redundancy",ok:false,f:"More optical guards means more nuisance trips in the same smoke. You'd multiply the problem."},
+     {t:"Inxpect 3D safety radar, and quantify the lost uptime",ok:true,f:"Radar sees through smoke, dust, and sparks where optics can't. Then quantify the lost minutes per week — that's your ROI and your Pain box."},
+     {t:"Troax mesh fencing around the cell",ok:false,f:"A fence doesn't solve a sensing problem. The issue is presence detection, not perimeter."},
+     {t:"Suggest they move the welding elsewhere",ok:false,f:"Not your call to redesign their process — and it dodges the actual problem you can solve."}
+   ]},
+  {tag:'First meeting',
+   setup:"A prospect you just met cuts you off: <b>“Look, just send me a price on guardrail for the roof and I'll look at it.”</b>",
+   prompt:"What's the right play?",
+   o:[
+     {t:"Send the quote fast to look responsive",ok:false,f:"A quote with no pain behind it is how deals end up parked 'under review.' Fast isn't the goal — earned is."},
+     {t:"Slow down and surface the pain — access frequency, what's driving it, the impact",ok:true,f:"A quote is something a prospect earns. Establish the pain first; the price means nothing until they feel the problem. Pain box before anything else."},
+     {t:"Quote high so there's room to negotiate",ok:false,f:"Now you're guessing at a number with no qualification. That's a stalled deal in the making."},
+     {t:"Ask for the budget before anything else",ok:false,f:"Close — budget matters — but pain comes first. Bracket budget after they feel the problem, not before."}
+   ]},
+  {tag:'Post-quote',
+   setup:"You've built a strong quote for mezzanine guardrail and gates. The buyer says: <b>“Looks good, I'll run it by the team.”</b>",
+   prompt:"Before you leave, you…",
+   o:[
+     {t:"Say “sounds good, let me know” and wait",ok:false,f:"This is exactly where deals go silent. Hope is not a cadence."},
+     {t:"Book the next step on the calendar now, and ask who's on “the team” and what they need to say yes",ok:true,f:"This is the quote-to-close moment. Map the decision (who weighs in) and lock Clear Next Steps on the calendar before you leave — that's how you beat the 'under review' stall."},
+     {t:"Email a follow-up in a week",ok:false,f:"A week of silence lets the deal cool. Set the next step in the room, not later from your inbox."},
+     {t:"Drop the price to speed up the decision",ok:false,f:"You're discounting a deal you haven't even qualified the decision process on. Map it first."}
+   ]},
+  {tag:'Maintenance walk',
+   setup:"A maintenance lead says: <b>“We need our techs getting into the robot cell for changeovers, but I don't want anyone hurt — and we just failed an audit point on it.”</b>",
+   prompt:"Your recommendation?",
+   o:[
+     {t:"Troax mesh fencing around the cell",ok:false,f:"A fence alone doesn't solve safe access — the techs still need a controlled, provable way in."},
+     {t:"Fortress trapped-key interlock for controlled access — and flag a risk assessment with the owners",ok:true,f:"Fortress controls and proves safe access into the cell. The PL/SIL risk assessment is LMSS work — scope it and bring in an owner. You spotted it and framed it; that's the senior move."},
+     {t:"Tell them to lock it out manually each time",ok:false,f:"Manual LOTO alone won't satisfy the audit finding and isn't the engineered control they need."},
+     {t:"ZoneSafe proximity tags for the techs",ok:false,f:"ZoneSafe is for forklifts and pedestrians — wrong tool for machine-cell access."}
+   ]},
+  {tag:'Receiving dock',
+   setup:"An ops manager says: <b>“We can't separate the forklifts and foot traffic in receiving — there's just no room — but we had a near-miss last week.”</b>",
+   prompt:"What do you propose?",
+   o:[
+     {t:"Run Boplan guardrail down the middle of the aisle",ok:false,f:"They told you there's no room to separate. A barrier you can't fit isn't the answer."},
+     {t:"ZoneSafe RFID detection, and quantify the near-miss risk",ok:true,f:"Where you can't physically separate, detection is the layer. ZoneSafe alerts the driver and the pedestrian — even around blind corners — and the near-miss is your urgency."},
+     {t:"Paint pedestrian lines on the floor",ok:false,f:"Floor markings are administrative and weak on their own — they didn't stop the near-miss they already had."},
+     {t:"Tell them to slow the forklifts down",ok:false,f:"That's a policy nudge, not a safeguard, and it doesn't give you anything to sell or solve."}
+   ]},
+  {tag:'Anchor question',
+   setup:"A contractor wants harness anchor points on an older steel structure and asks: <b>“Couple of eye-bolts will do the trick, right?”</b>",
+   prompt:"How do you handle it?",
+   o:[
+     {t:"Sure — sell him the eye-bolts",ok:false,f:"You can't certify anchor strength on a guess. This is a liability you don't want to own."},
+     {t:"Explain each anchor must hold 5,000 lb per worker (or 2:1 engineered) — if the structure can't be shown to, scope it and bring in an owner",ok:true,f:"5,000 lb vs. 2:1 engineered is your fastest read on any anchor. Can't meet it → engineered design by a qualified person → scope it (photos, structure, user count) and escalate clean."},
+     {t:"Tell him any solid beam is fine",ok:false,f:"Untrue and dangerous. Anchorage strength has to be verified, not assumed."},
+     {t:"Refuse the job entirely",ok:false,f:"No need to walk away — this is a scope-and-escalate situation, not a dead end."}
+   ]},
+  {tag:'Budget dance',
+   setup:"A prospect loves the Boplan concept but won't talk numbers: <b>“Just show me what it costs.”</b>",
+   prompt:"Your move?",
+   o:[
+     {t:"Name your lowest price to be safe",ok:false,f:"You just anchored low with no qualification. That leaves money on the table and still may stall."},
+     {t:"Bracket it — “projects like this run from X to Y depending on linear footage and impact rating; where do you want to be?” — and read the flinch",ok:true,f:"Bracket the range and watch the price flinch before you quote. That's the Budget box — and it keeps you out of the 'under review' graveyard."},
+     {t:"Quote only the premium option",ok:false,f:"You might price yourself out before you know what they'd actually invest. Bracket first."},
+     {t:"Skip budget and send the full quote",ok:false,f:"A quote with no budget conversation is a guess — and a classic way to stall a deal."}
+   ]}
+];
+
+/* ============================ STATE ============================ */
+const KEY='bulwark_field_academy_v1';
+let MEM=null; // in-memory fallback
+function load(){
+  try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):seed();}catch(e){return MEM||(MEM=seed());}
+}
+function save(s){
+  MEM=s;
+  try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+}
+function seed(){return {modules:{},drills:{cleared:[]},matcher:{opened:[]},drillIdx:0};}
+let STATE=load();
+
+/* ============================ HELPERS ============================ */
+function passMark(n){return Math.ceil(n*0.8);} // 80% to pass
+function moduleDone(id){return !!(STATE.modules[id]&&STATE.modules[id].completed);}
+function overall(){
+  const mDone=MODULES.filter(m=>moduleDone(m.id)).length;
+  const dDone=STATE.drills.cleared.length;
+  const modPart=(mDone/MODULES.length)*75;
+  const drillPart=(dDone/SCENARIOS.length)*25;
+  return Math.round(modPart+drillPart);
+}
+function readinessCap(p){
+  if(p>=100)return 'Field-ready';
+  if(p>=75)return 'Nearly there';
+  if(p>=40)return 'Building fluency';
+  if(p>0)return 'In progress';
+  return 'Just getting started';
+}
+function esc(s){return s;} // content is trusted, authored here
+
+/* ============================ ROUTER ============================ */
+function go(route){
+  if(window.location.hash!=='#'+route) window.location.hash=route;
+  else render(route);
+  document.getElementById('nav').classList.remove('open');
+}
+function toggleMenu(){document.getElementById('nav').classList.toggle('open');}
+window.addEventListener('hashchange',()=>render(currentRoute()));
+function currentRoute(){return (window.location.hash||'#dashboard').slice(1);}
+
+function render(route){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  document.querySelectorAll('.nav button[data-route]').forEach(b=>b.classList.remove('active'));
+  let base=route.split('/')[0];
+  if(base==='module'){ /* handled below */ }
+  const navBtn=document.querySelector('.nav button[data-route="'+base+'"]');
+  if(navBtn)navBtn.classList.add('active');
+
+  if(route.startsWith('module/')){
+    renderModule(route.split('/')[1]);
+    document.getElementById('view-module').classList.add('show');
+  }else if(base==='ramp'){
+    renderRampList(); document.getElementById('view-ramp').classList.add('show');
+  }else if(base==='matcher'){
+    renderMatcher(); document.getElementById('view-matcher').classList.add('show');
+    document.querySelector('.nav button[data-route="matcher"]').classList.add('active');
+  }else if(base==='drills'){
+    renderDrills(); document.getElementById('view-drills').classList.add('show');
+    document.querySelector('.nav button[data-route="drills"]').classList.add('active');
+  }else{
+    renderDashboard(); document.getElementById('view-dashboard').classList.add('show');
+    document.querySelector('.nav button[data-route="dashboard"]').classList.add('active');
+  }
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+  updateChrome();
+}
+
+/* ============================ CHROME (progress ring) ============================ */
+function updateChrome(){
+  const p=overall();
+  const ringFill=document.getElementById('ring-fill');
+  const C1=2*Math.PI*14;
+  ringFill.style.strokeDasharray=C1; ringFill.style.strokeDashoffset=C1*(1-p/100);
+  document.getElementById('ring-pct').textContent=p+'%';
+}
+
+/* ============================ DASHBOARD ============================ */
+function renderDashboard(){
+  // gauge
+  const p=overall();
+  const gf=document.getElementById('gauge-fill');
+  const C=2*Math.PI*74; gf.style.strokeDasharray=C;
+  setTimeout(()=>{gf.style.strokeDashoffset=C*(1-p/100);},60);
+  document.getElementById('gauge-pct').innerHTML=p+'<i>%</i>';
+  document.getElementById('meter-cap').textContent=readinessCap(p);
+
+  // continue button
+  const next=MODULES.find(m=>!moduleDone(m.id));
+  const lbl=document.getElementById('continue-label');
+  if(next){
+    const started=STATE.modules[next.id]&&STATE.modules[next.id].best>0;
+    lbl.textContent=(started?'Continue ':'Start ')+next.title;
+    document.getElementById('continue-btn').onclick=()=>go('module/'+next.id);
+  }else{
+    lbl.textContent='Review the playbook';
+    document.getElementById('continue-btn').onclick=()=>go('ramp');
+  }
+
+  // pillars
+  const wrap=document.getElementById('pillars'); wrap.innerHTML='';
+  MODULES.forEach(m=>{
+    const st=STATE.modules[m.id]||{};
+    const done=moduleDone(m.id);
+    const pct=done?100:(st.best?Math.round(st.best/m.quiz.length*100):0);
+    const statusText=done?'Complete':(st.best?'In progress':'Not started');
+    const goText=done?'Review':(st.best?'Continue':'Start');
+    const card=document.createElement('div');
+    card.className='pcard'+(done?' done':'');
+    card.onclick=()=>go('module/'+m.id);
+    card.innerHTML=`
+      <div class="top">
+        <span class="lvl">${m.lvl}</span>
+        ${done?'<span class="badge-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 13l4 4L19 7"/></svg></span>':''}
+      </div>
+      <h3>${m.title}</h3>
+      <div class="d">${m.short}</div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="stat"><span class="s">${statusText}</span><span class="go">${goText} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>`;
+    wrap.appendChild(card);
+  });
+
+  document.getElementById('matcher-meta').textContent=PAINS.length+' pains mapped';
+  document.getElementById('drills-meta').textContent=STATE.drills.cleared.length+' of '+SCENARIOS.length+' cleared';
+}
+function continueLearning(){document.getElementById('continue-btn').click();}
+
+/* ============================ RAMP LIST ============================ */
+function renderRampList(){
+  const wrap=document.getElementById('module-list'); wrap.innerHTML='';
+  const nextId=(MODULES.find(m=>!moduleDone(m.id))||{}).id;
+  MODULES.forEach((m,i)=>{
+    const st=STATE.modules[m.id]||{};
+    const done=moduleDone(m.id);
+    const isNext=m.id===nextId;
+    const status=done?'Complete':(isNext?'Up next':(st.best?'In progress':'Not started'));
+    const row=document.createElement('div');
+    row.className='mrow'+(done?' done':'')+(isNext&&!done?' active':'');
+    row.onclick=()=>go('module/'+m.id);
+    row.innerHTML=`
+      <div class="num">${done?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>':(i+1)}</div>
+      <div class="body"><h3>${m.title}</h3><p>${m.blurb}</p></div>
+      <div class="right"><span class="pill">${status}</span><div>${done?'100%':(st.best?Math.round(st.best/m.quiz.length*100)+'%':m.quiz.length+' Qs')}</div></div>`;
+    wrap.appendChild(row);
+  });
+}
+
+/* ============================ MODULE DETAIL ============================ */
+function renderModule(id){
+  const m=MODULES.find(x=>x.id===id); if(!m)return go('ramp');
+  document.getElementById('mcrumb-title').textContent=m.lvl;
+  const st=STATE.modules[id]||{best:0};
+  const c=document.getElementById('module-content');
+  c.innerHTML=`
+    <div class="mhead"><div class="stripe hazard"></div>
+      <div class="lvl">${m.lvl} · ${MODULES.length} levels to solo</div>
+      <h1>${m.title}</h1><p>${m.blurb}</p>
+    </div>
+    <div class="learn">${m.learn}</div>
+    <div class="quiz" id="quiz">
+      <div class="qh"><h3>Check yourself</h3><div class="score" id="qscore">0 / ${m.quiz.length}</div></div>
+      <p class="intro">Answer each question — you'll see why right away. Score ${passMark(m.quiz.length)} of ${m.quiz.length} to log this level.</p>
+      <div id="qlist"></div>
+      <div class="quiz-result" id="qresult"></div>
+    </div>
+    <div class="ready-check"><div class="l">You're ready when</div><p>${m.ready}</p></div>
+    <div class="module-foot" id="mfoot"></div>`;
+  renderQuiz(m);
+  renderModuleFoot(m);
+}
+
+let quizAnswered={};
+function renderQuiz(m){
+  quizAnswered={};
+  const list=document.getElementById('qlist'); list.innerHTML='';
+  m.quiz.forEach((q,qi)=>{
+    const qd=document.createElement('div'); qd.className='q';
+    let opts='';
+    q.o.forEach((o,oi)=>{opts+=`<button class="opt" data-q="${qi}" data-o="${oi}" onclick="answer('${m.id}',${qi},${oi})">${o}<span class="mk"></span></button>`;});
+    qd.innerHTML=`<div class="qq"><span class="qnum">Q${qi+1}</span>${q.q}</div>${opts}<div class="explain" id="exp-${qi}"></div>`;
+    list.appendChild(qd);
+  });
+  updateQScore(m);
+}
+function answer(mid,qi,oi){
+  if(quizAnswered[qi]!==undefined)return;
+  const m=MODULES.find(x=>x.id===mid);
+  const q=m.quiz[qi];
+  quizAnswered[qi]=oi;
+  const correct=oi===q.a;
+  document.querySelectorAll('.opt[data-q="'+qi+'"]').forEach(btn=>{
+    btn.disabled=true;
+    const o=+btn.dataset.o;
+    if(o===q.a){btn.classList.add('correct');btn.querySelector('.mk').textContent='Correct';}
+    else if(o===oi){btn.classList.add('wrong');btn.querySelector('.mk').textContent='Not quite';}
+  });
+  const exp=document.getElementById('exp-'+qi);
+  exp.innerHTML=(correct?'<b>Right. </b>':'<b>The play here: </b>')+q.e;
+  exp.classList.add('show');
+  updateQScore(m);
+}
+function updateQScore(m){
+  let score=0,answered=0;
+  m.quiz.forEach((q,qi)=>{if(quizAnswered[qi]!==undefined){answered++;if(quizAnswered[qi]===q.a)score++;}});
+  document.getElementById('qscore').textContent=score+' / '+m.quiz.length;
+  if(answered===m.quiz.length){
+    const pass=score>=passMark(m.quiz.length);
+    const prev=STATE.modules[m.id]||{best:0};
+    STATE.modules[m.id]={completed:pass||prev.completed,best:Math.max(score,prev.best||0),total:m.quiz.length};
+    save(STATE);
+    const r=document.getElementById('qresult');
+    r.className='quiz-result show '+(pass?'pass':'fail');
+    r.innerHTML=pass
+      ? `<h4>Level cleared</h4><p>You scored ${score} of ${m.quiz.length}. ${m.title} is logged on your dashboard.</p><button class="btn btn-amber" onclick="nextAfter('${m.id}')">Next level <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`
+      : `<h4>Close — give it another pass</h4><p>You scored ${score} of ${m.quiz.length}; you need ${passMark(m.quiz.length)} to log the level. Review the spots you missed and retake it.</p><button class="btn btn-amber" onclick="renderModule('${m.id}')">Retake the check</button>`;
+    renderModuleFoot(m);
+    updateChrome();
+  }
+}
+function nextAfter(id){
+  const i=MODULES.findIndex(x=>x.id===id);
+  if(i<MODULES.length-1)go('module/'+MODULES[i+1].id); else go('drills');
+}
+function renderModuleFoot(m){
+  const foot=document.getElementById('mfoot'); if(!foot)return;
+  const i=MODULES.findIndex(x=>x.id===m.id);
+  const prev=i>0?MODULES[i-1]:null;
+  const next=i<MODULES.length-1?MODULES[i+1]:null;
+  foot.innerHTML=`
+    ${prev?`<button class="btn btn-ghost" onclick="go('module/${prev.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> ${prev.title}</button>`:`<button class="btn btn-ghost" onclick="go('ramp')">All levels</button>`}
+    ${next?`<button class="btn btn-amber" onclick="go('module/${next.id}')">${next.title} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:`<button class="btn btn-amber" onclick="go('drills')">Try the drills <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`}`;
+}
+
+/* ============================ MATCHER ============================ */
+let activeCat='all';
+function renderMatcher(){
+  const f=document.getElementById('filters'); f.innerHTML='';
+  CATS.forEach(c=>{
+    const b=document.createElement('button');
+    b.textContent=c.label; b.className=(c.id===activeCat?'active':'');
+    b.onclick=()=>{activeCat=c.id;renderMatcher();};
+    f.appendChild(b);
+  });
+  const wrap=document.getElementById('pains'); wrap.innerHTML='';
+  const boxIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>';
+  PAINS.forEach((p,idx)=>{
+    if(activeCat!=='all'&&p.cat!==activeCat)return;
+    const catLabel=(CATS.find(c=>c.id===p.cat)||{}).label||'';
+    const card=document.createElement('div'); card.className='pain'; card.dataset.i=idx;
+    card.innerHTML=`
+      <div class="pt" onclick="togglePain(${idx})">
+        <div class="qmark">“</div>
+        <div class="txt"><div class="cat">${catLabel}</div><div class="say">${p.say}</div></div>
+        <div class="exp">+</div>
+      </div>
+      <div class="det">
+        <div class="seg"><div class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg> Where it shows up</div><p>${p.where}</p></div>
+        <div class="prod"><div class="seg" style="margin:0"><div class="lab">What solves it</div><div class="pn">${p.prod}</div><div class="pw">${p.why}</div></div></div>
+        <div class="ask"><div class="seg" style="margin:0"><div class="lab">Ask this</div><p>${p.ask}</p></div></div>
+        <div class="boxtag">${boxIcon} Fills the “${p.box}” box</div>
+      </div>`;
+    wrap.appendChild(card);
+  });
+}
+function togglePain(idx){
+  const card=document.querySelector('.pain[data-i="'+idx+'"]');
+  card.classList.toggle('open');
+  if(card.classList.contains('open')&&!STATE.matcher.opened.includes(idx)){
+    STATE.matcher.opened.push(idx);save(STATE);
+  }
+}
+
+/* ============================ DRILLS ============================ */
+function renderDrills(){
+  const stage=document.getElementById('drill-stage');
+  document.getElementById('drill-prog').textContent=STATE.drills.cleared.length+' / '+SCENARIOS.length+' cleared';
+  let idx=STATE.drillIdx||0;
+  if(idx>=SCENARIOS.length){renderDrillDone(stage);return;}
+  const s=SCENARIOS[idx];
+  let opts='';
+  s.o.forEach((o,oi)=>{opts+=`<button class="opt" data-o="${oi}" onclick="drillAnswer(${idx},${oi})">${o.t}<span class="mk"></span></button>`;});
+  let dots='';
+  SCENARIOS.forEach((_,di)=>{dots+=`<i class="${di===idx?'cur':(STATE.drills.cleared.includes(di)?'cleared':'')}"></i>`;});
+  stage.innerHTML=`
+    <div class="drill">
+      <div class="scene"><div class="stripe hazard"></div>
+        <div class="tag">Scenario ${idx+1} · ${s.tag}</div>
+        <p class="setup">${s.setup}</p>
+      </div>
+      <div class="ask"><div class="prompt">${s.prompt}</div><div id="dopts">${opts}</div></div>
+      <div class="drill-feedback" id="dfb"></div>
+    </div>
+    <div class="drill-nav">
+      <div class="dots">${dots}</div>
+      <div style="display:flex;gap:8px">
+        ${idx>0?`<button class="btn btn-ghost" onclick="drillNav(${idx-1})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back</button>`:''}
+        <button class="btn btn-ghost" id="skip-btn" onclick="drillNav(${idx+1})">Skip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>`;
+}
+function drillAnswer(idx,oi){
+  const s=SCENARIOS[idx];
+  document.querySelectorAll('#dopts .opt').forEach(btn=>{
+    btn.disabled=true;
+    const o=+btn.dataset.o;
+    if(s.o[o].ok){btn.classList.add('correct');btn.querySelector('.mk').textContent='Best play';}
+    else if(o===oi){btn.classList.add('wrong');btn.querySelector('.mk').textContent='Rethink';}
+  });
+  const chosen=s.o[oi];
+  const fb=document.getElementById('dfb');
+  fb.className='drill-feedback show';
+  fb.innerHTML=`<div class="fb ${chosen.ok?'ok':'no'}"><div class="ttl">${chosen.ok?'That\'s the play':'Not the strongest move'}</div>${chosen.f}</div>
+    <div class="drill-nav"><span></span><button class="btn btn-amber" onclick="drillNav(${idx+1})">${idx<SCENARIOS.length-1?'Next scenario':'See results'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+  if(chosen.ok&&!STATE.drills.cleared.includes(idx)){STATE.drills.cleared.push(idx);}
+  STATE.drillIdx=idx; save(STATE);
+  document.getElementById('drill-prog').textContent=STATE.drills.cleared.length+' / '+SCENARIOS.length+' cleared';
+  document.getElementById('skip-btn').style.display='none';
+  updateChrome();
+}
+function drillNav(i){STATE.drillIdx=Math.max(0,i);save(STATE);renderDrills();window.scrollTo({top:0});}
+function renderDrillDone(stage){
+  const cleared=STATE.drills.cleared.length;
+  stage.innerHTML=`
+    <div class="drill-done">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1E7A48" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h2>You worked all ${SCENARIOS.length} scenarios</h2>
+      <p>You found the best play in <b>${cleared} of ${SCENARIOS.length}</b>. These are the calls that separate a rep who runs the room from one who reaches for an owner. Run them again any time before a tough meeting.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-amber" onclick="restartDrills()">Run them again</button>
+        <button class="btn btn-ghost" onclick="go('dashboard')">Back to dashboard</button>
+      </div>
+    </div>`;
+}
+function restartDrills(){STATE.drillIdx=0;STATE.drills.cleared=[];save(STATE);renderDrills();}
+
+/* ============================ RESET ============================ */
+function resetAll(){
+  if(confirm('Reset all progress on this device? This clears your levels, drills, and tracking.')){
+    STATE=seed();save(STATE);activeCat='all';go('dashboard');render('dashboard');
+  }
+}
+
+/* ============================ INIT ============================ */
+render(currentRoute());
+</script>
+</body>
+</html>
